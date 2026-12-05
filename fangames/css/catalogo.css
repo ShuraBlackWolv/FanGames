@@ -1,0 +1,307 @@
+            /*Estilos generales*/
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial, sans-serif;
+            }
+            
+            .logo-img {
+                width: 80px;
+                padding-left: 10px;
+                padding-right: 10px;
+                height: auto;
+            }
+            /*Barra de navegacion*/
+            nav{
+                background: linear-gradient(180deg, #1e1e22 0%, #0a0a0c 50%, #000000 100%);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.12); 
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+                padding: 0px 20px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                align-items: center;
+                display: flex;
+
+            }
+            /*Quitar vi;etas/numeros del menu principal*/
+            nav ul{
+                list-style: none;
+                display: flex;
+                align-items: center;
+            }
+            /*Contenedor de cada item del menu*/
+            nav li{
+                position: relative;
+            }
+            /*Estilos para los enlaces*/
+            nav a{
+                display: block;
+                padding: 15px 20px;
+                margin: 5px;
+                color: #ffffff;
+                text-decoration: none;
+                transition: background-color 0.3s ease;
+            }
+            /*Efecto al pasar el mouse por los enlaces*/
+            nav a:hover{
+                background-color: #920909;
+            }
+            /*Submenus ocultos por defecto*/
+            nav li ul, nav li ol{
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background-color: #334155;
+                min-width: 180px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                list-style: none;
+                padding: 0;
+                z-index: 1000;
+            }
+            /*Submenu con lista ordenada (ol)*/
+            nav li ol{
+                counter-reset: item; /*Contador para la lista ordenada*/
+            }
+            /*Mostrar submenu al pasar el cursos sobre el item padre*/
+            nav li:hover > ul,
+            nav li:hover > ol{
+                display: block;
+            }
+            /*Estilos para los item dentro de submenus*/
+            nav li ul li a, nav li ol li a{
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
+            nav li ul li a:hover, nav li ol li a:hover{
+                background-color: #920909;
+            }
+            /*Personalizacion para los elementos del <ol> en el submenu*/
+            nav li ol li a::before{
+                counter-increment: item;
+                content: counter(item) ". ";
+                color: #94a3b8;
+                font-weight: bold;
+            }
+
+            /*Barra de busqueda*/
+            .search-box {
+                display: inline-flex;
+                align-items: center;
+                background-color: #ffffff;
+                border-radius: 10px;
+                height: 36px;
+                width: 240px;
+                overflow: hidden;
+                margin-left: auto;
+            }
+
+            .search-box input {
+                flex: 1;
+                height: 100%;
+                border: none;
+                outline: none;
+                background: transparent;
+                padding: 0 12px;
+                font-size: 14px;
+                color: #333333;
+            }
+
+            .search-box button {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 100%;
+                width: 44px;
+                background: transparent;
+                border: none;
+                border-left: 1px solid #d1d5db;
+                color: #9ca3af;
+                cursor: pointer;
+                transition: background-color 0.2s ease, color 0.2s ease;
+            }
+
+            .search-box button:hover {
+                background-color: #f3f4f6;
+                color: #4b5563;
+            }
+
+  
+
+        /* Contenedor principal del carrusel */
+        .carrusel-contenedor {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 450px;
+            margin-top: 0px;
+            /*margin: 20px auto;*/
+            background-color: #720d0dc4; /* Fondo negro elegante para rellenar espacios vacíos */
+            border-radius: 0%;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Pista que contiene todas las imágenes en fila */
+        .carrusel-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        /* Cada elemento del carrusel */
+        .carrusel-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Estilo de la imagen para que se vea CASI COMPLETA */
+        .carrusel-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* Esto asegura que la imagen no se recorte y se vea completa */
+            display: block;
+        }
+
+        /* Botones de navegación */
+        .carrusel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 50%;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+
+        .carrusel-btn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .btn-anterior {
+            left: 15px;
+        }
+
+        .btn-siguiente {
+            right: 15px;
+        }
+
+        .encabezado{
+            align-items: center;
+            justify-content: center;
+            display: flex;
+            font-family: sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: white;
+            padding-bottom: 10px;
+        }
+
+        .catalogo {
+            font-family: sans-serif;
+            background: radial-gradient(circle at top center, #242429 0%, #141417 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+            width: 100%;
+            overflow-x: hidden;
+        }
+            /*Estructura principal usando la etiqueta NAV*/
+        div.card-producto {
+            background-color: #ffffff;
+            border-radius: 12px;
+            flex: 1 1 320px;      /* Se adapta y baja de fila si falta espacio */
+            max-width: 550px;     /* Mantiene el límite de 550px en pantallas amplias */
+            height: auto;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 0;
+        }
+            /*Efecto al pasar el cursos (hover)*/
+            div.card-producto:hover{
+                background-color: #f0f7ff;
+                transform: translateY(-4px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            }
+            /*Contenedor de la imagen*/
+            figure.card-imagen{
+                margin: 0;
+                padding: 0;
+            }
+
+            figure.card-imagen img{
+                width: 100%;
+                height: 220px;
+                object-fit: cover;
+                display: block;
+            }
+            /*Sección de información dentro de nav*/
+            section.card-contenido{
+                padding: 20px;
+            }
+
+            section.card-contenido h2{
+                margin: 0 0 10px 0;
+                font-size: 1.35rem;
+                color: #0f172a;
+                font-weight: 700;
+            }
+
+            .compañia{
+                font-size: 1.25rem;
+                font-weight: bold;
+                color: #059669;
+                margin: 0 0 15px 0;
+            }
+            /*Desplegable interactivo*/
+            details{
+                border-top: 1px solid #f1f5f9;
+                padding-top: 10px;
+            }
+
+            summary{
+                font-size: 0.9rem;
+                color: #4f46e5;
+                font-style: italic;
+                cursor: pointer;
+                outline: none;
+                list-style: none;
+            }
+
+            summary::-webkit-details-marker{
+                display: none;
+            }
+
+            summary:hover{
+                text-decoration: underline;
+            }
+
+            .descripcion-texto{
+                font-size: 0.85rem;
+                color: #475569;
+                margin-top: 10px;
+                line-height: 1.4;
+                font-style: normal;
+            }
+            .fila {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 24px;
+                width: 100%;
+                max-width: 1750px; 
+            }    

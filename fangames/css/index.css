@@ -1,0 +1,82 @@
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body, html{
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                background: linear-gradient(to bottom, #050515, #010103, #000000);
+            }
+
+            /*Contenedor de las estrellas*/
+            .stars-container{
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                z-index: 1;
+            }
+
+            /*Estilo base para cada estrella*/
+            .star{
+                position: absolute;
+                background-color: #ffffff;
+                border-radius: 50%;
+                animation: twinkle var(--duration) infinite ease-in-out;
+            }
+
+            /*Animación para hacer que la estrella parpadee*/
+            @keyframes twinkle{
+                0%, 100%{
+                    opacity: 0.2;
+                    transform: scale(0.8);
+                }
+                50%{
+                    opacity: 1;
+                    transform: scale(1.2); /* <-- CORREGIDO: punto decimal en vez de coma */
+                }
+            }
+
+            /*Texto opcional para que se vea genial*/
+            .content{
+                position: relative;
+                z-index: 2;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                height: 100vh;
+                color: white;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                text-align: center;
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+
+            h1{
+                font-size: 3rem;
+                margin-bottom: 10px;
+            }
+
+            p{
+                font-size: 1.2rem;
+                color: #a0a0c0;
+            }
+
+            button{
+                margin: 30px;
+                padding:10px;
+                border-radius: 10px;
+                background-color: rgb(5, 5, 5);
+            }
+            a{
+                text-decoration-line: none;
+                font-size: 1.2rem;
+                color: #a0a0c0;
+            }
+
+            button:hover{
+                transform: translateY(-4px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            }

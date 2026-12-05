@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="/css/index.css" rel="stylesheet">
+        <title>fangames</title>
+    </head>
+    <body>
+        <!--Contenedor donde Javascript generará las estrellas-->
+        <div id="starsContainer" class="stars-container"></div> <!-- <-- CORREGIDO: faltaba este div -->
+
+        <div class="content">
+            <h1>FanGames</h1>
+            <p>Esta web está dedicada a la preservación de videojuegos antiguos que suelen no funcionar, o ports de los mismos a diferentes plataformas eliminando microtrasacciones y conexión a servidores innecesarias. </p>
+            <p>Como amantes de los videojuegos, esperamos de corazón que disfruten de este sitio y les sea útil. ^_^</p>
+            <button><a href="/catalogo.html">Siguiente</a></button>
+        </div>
+        
+        <script>
+            const numberOfStars = 150;
+            const container = document.getElementById('starsContainer');
+
+            for(let i = 0; i < numberOfStars; i++){
+                const star = document.createElement('div');
+                star.classList.add('star');
+
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const size = Math.random() * 2 + 1;
+                const duration = Math.random() * 3 + 2;
+
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.width = `${size}px`;  /* <-- CORREGIDO: px en vez de % */
+                star.style.height = `${size}px`; /* <-- CORREGIDO: px en vez de % */
+                star.style.setProperty('--duration', `${duration}s`);
+
+                container.appendChild(star);
+            }
+        </script>
+    </body>
+</html>
