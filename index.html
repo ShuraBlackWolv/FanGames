@@ -1,43 +1,196 @@
-<!DOCTYPE html>
-<html>
+<!DOCTYPE>
+<html lang="es">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
         <link href="css/index.css" rel="stylesheet">
         <title>fangames</title>
     </head>
     <body>
-        <!--Contenedor donde Javascript generará las estrellas-->
-        <div id="starsContainer" class="stars-container"></div> <!-- <-- CORREGIDO: faltaba este div -->
+        <header>
+            <nav>
+                <img src="img/logo.png" alt="Logo de la marca" class="logo-img">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="#Contacto">Contacto    ▼</a>
+                        <ul>
+                            <li><a href="index.html">Correo Electronico</a></li>
+                        </ul>
+                    </li>
 
-        <div class="content">
-            <h1>FanGames</h1>
-            <p>Esta web está dedicada a la preservación de videojuegos antiguos que suelen no funcionar, o ports de los mismos a diferentes plataformas eliminando microtrasacciones y conexión a servidores innecesarias. </p>
-            <p>Como amantes de los videojuegos, esperamos de corazón que disfruten de este sitio y les sea útil. ^_^</p>
-            <button><a href="catalogo.html">Siguiente</a></button>
+                    <li><a href="index.html">Apóyanos</a>
+                    </li>
+                </ul>
+                <!-- Barra de búsqueda -->
+                <form class="search-box" action="/buscar" method="GET">
+                    <input type="text" name="q" placeholder="Buscar..." required>
+                    <button type="submit" aria-label="Buscar">
+                        <svg xmlns="#" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </form>
+            </nav>
+        </header>
+
+        <div class="carrusel-contenedor" id="carrusel">
+    <div class="carrusel-track" id="track">
+        <!-- Slide 1 -->
+        <div class="carrusel-slide">
+            <a href="index.html" class="slide-link">
+                <img src="img/aliciainversa.jpg" alt="Alicia Inversa">
+            </a>
         </div>
-        
-        <script>
-            const numberOfStars = 150;
-            const container = document.getElementById('starsContainer');
+        <!-- Slide 2 -->
+        <div class="carrusel-slide">
+            <a href="index.html" class="slide-link">
+                <img src="img/grimmsprincess.png" alt="Grimm's Princess">
+            </a>
+        </div>
+        <!-- Slide 3 -->
+        <div class="carrusel-slide">
+            <a href="index.html" class="slide-link">
+                <img src="img/myroyalguardian.jpg" alt="My Royal Guardian">
+            </a>
+        </div>
+    </div>
 
-            for(let i = 0; i < numberOfStars; i++){
-                const star = document.createElement('div');
-                star.classList.add('star');
+    <!-- Flechas minimalistas -->
+    <button class="carrusel-btn btn-anterior" onclick="cambiarSlide(-1)" aria-label="Anterior">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+    </button>
+    <button class="carrusel-btn btn-siguiente" onclick="cambiarSlide(1)" aria-label="Siguiente">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+    </button>
 
-                const x = Math.random() * 100;
-                const y = Math.random() * 100;
-                const size = Math.random() * 2 + 1;
-                const duration = Math.random() * 3 + 2;
+    <!-- Indicadores (puntos) -->
+    <div class="carrusel-indicadores" id="indicadores"></div>
+</div>
 
-                star.style.left = `${x}%`;
-                star.style.top = `${y}%`;
-                star.style.width = `${size}px`;  /* <-- CORREGIDO: px en vez de % */
-                star.style.height = `${size}px`; /* <-- CORREGIDO: px en vez de % */
-                star.style.setProperty('--duration', `${duration}s`);
+<script>
+    const track = document.getElementById('track');
+    const slides = Array.from(track.children);
+    const indicadoresContenedor = document.getElementById('indicadores');
+    const carrusel = document.getElementById('carrusel');
+    let indiceActual = 0;
 
-                container.appendChild(star);
-            }
-        </script>
+    // Generar los puntos automáticamente según la cantidad de imágenes
+    slides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.classList.add('indicador');
+        dot.setAttribute('aria-label', `Ir a diapositiva ${index + 1}`);
+        if (index === 0) dot.classList.add('activo');
+        dot.addEventListener('click', () => irASlide(index));
+        indicadoresContenedor.appendChild(dot);
+    });
+
+    const dots = Array.from(indicadoresContenedor.children);
+
+    function actualizarCarrusel() {
+        track.style.transform = `translateX(-${indiceActual * 100}%)`;
+        dots.forEach((dot, idx) => {
+            dot.classList.toggle('activo', idx === indiceActual);
+        });
+    }
+
+    function cambiarSlide(direccion) {
+        indiceActual += direccion;
+        if (indiceActual < 0) {
+            indiceActual = slides.length - 1;
+        } else if (indiceActual >= slides.length) {
+            indiceActual = 0;
+        }
+        actualizarCarrusel();
+    }
+
+    function irASlide(indice) {
+        indiceActual = indice;
+        actualizarCarrusel();
+    }
+
+    // Soporte para deslizar con el dedo (swipe) en celular
+    let inicioX = 0;
+    carrusel.addEventListener('touchstart', (e) => {
+        inicioX = e.touches[0].clientX;
+    }, { passive: true });
+
+    carrusel.addEventListener('touchend', (e) => {
+        const finX = e.changedTouches[0].clientX;
+        const diferencia = inicioX - finX;
+        if (Math.abs(diferencia) > 40) {
+            cambiarSlide(diferencia > 0 ? 1 : -1);
+        }
+    });
+</script>
+
+        <section class="catalogo">
+            <h1 class="encabezado">Quiénes Somos</h1>
+            <p class="presentacion">Esta web está dedicada a la preservación de videojuegos antiguos que suelen no funcionar, o ports de los mismos a diferentes plataformas eliminando microtrasacciones y conexión a servidores innecesarias. Como amantes de los videojuegos, esperamos de corazón que disfruten de este sitio y les sea útil. ^_^</p>
+            <h1 class="encabezado">JUEGOS</h1>
+        <div class="fila">
+            <div class="card-producto">
+                <!--Figura para la imagen-->
+                <figure class="card-imagen">
+                    <img src="img/catalogo/aliciainversa.jpg" alt="Producto">
+                </figure>
+
+                <!--Sección interna reemplazando el div secundario-->
+                <section class="card-contenido">
+                    <h2>Alicia Inversa</h2>
+                    <p class="compañia">Genius INC</p>
+
+                        <p class="descripcion-texto">
+                            Reinterpretación oscura y dramática de Alicia en el País de las Maravillas donde la protagonista asume el papel de reina en un mundo lleno de intrigas, secretos y decisiones difíciles, rodeada de personajes con agendas propias y rutas con giros reveladores.
+                        </p>
+                        <div class="contenedor-boton"><button class="descarga"><a class="enlace" href="index.html">Descargar</a></button></div>
+                </section>
+            </div>
+
+            <div class="card-producto">
+                <!--Figura para la imagen-->
+                <figure class="card-imagen">
+                    <img src="img/catalogo/grimmsprincess.png" alt="Producto">
+                </figure>
+
+                <!--Sección interna reemplazando el div secundario-->
+                <section class="card-contenido">
+                    <h2>Grimm's Princess</h2>
+                    <p class="compañia">Genius INC</p>
+
+                        <p class="descripcion-texto">
+                            Una estudiante común es llevada por un misterioso hechicero a un mundo de cuentos de hadas donde debe aliarse con versiones de los príncipes de Cenicienta, Blancanieves y La Bella Durmiente para defender ese reino mientras el vínculo con ellos evoluciona.
+                        </p>
+                        <div class="contenedor-boton"><button class="descarga"><a class="enlace" href="index.html">Descargar</a></button></div>
+                </section>
+            </div>
+            
+            <div class="card-producto">
+                <!--Figura para la imagen-->
+                <figure class="card-imagen">
+                    <img src="img/catalogo/myroyalguardian.jpg" alt="Producto">
+                </figure>
+
+                <!--Sección interna reemplazando el div secundario-->
+                <section class="card-contenido">
+                    <h2>My Royal Guardian</h2>
+                    <p class="compañia">Genius INC</p>
+
+
+                        <p class="descripcion-texto">
+                            Historia de romance y fantasía inspirada en la mitología egipcia en la que, tras el caos provocado por un agujero negro y terremotos, la protagonista debe detener a Anubis con la ayuda de dioses protectores como Ra, Osiris u Horus.
+                        </p>
+                        <div class="contenedor-boton"><button class="descarga"><a class="enlace" href="index.html">Descargar</a></button></div>
+                </section>
+            </div>
+        </div>
+
     </body>
 </html>
