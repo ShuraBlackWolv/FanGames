@@ -1,4 +1,4 @@
-<!DOCTYPE>
+<!DOCTYPE html>
 <html lang="es">
     <head>
         <meta charset="UTF-8">
@@ -25,15 +25,19 @@
                     </li>
                 </ul>
                 <!-- Barra de búsqueda -->
-                <form class="search-box" action="/buscar" method="GET">
-                    <input type="text" name="q" placeholder="Buscar..." required>
-                    <button type="submit" aria-label="Buscar">
-                        <svg xmlns="#" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
-                    </button>
-                </form>
+<!-- Barra de búsqueda con resultados desplegables -->
+<div class="search-wrapper">
+    <form class="search-box" onsubmit="return false;">
+        <input type="text" id="buscador-input" placeholder="Buscar juego..." autocomplete="off">
+        <button type="button" id="buscador-btn" aria-label="Buscar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </button>
+    </form>
+    <div class="search-results" id="search-results"></div>
+</div>
             </nav>
         </header>
         <div class="contenedor-secciones">
@@ -63,6 +67,7 @@
                 </ul>
             </section>
         </div>
+        <script src="script/buscador.js"></script>
 
     </body>
 </html>
