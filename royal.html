@@ -7,6 +7,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
         <link href="css/juegos.css" rel="stylesheet">
+        <link href="css/donacion.css" rel="stylesheet">
         <title>fangames</title>
     </head>
     <body>
@@ -17,11 +18,11 @@
                     <li><a href="index.html">Inicio</a></li>
                     <li><a href="#Contacto">Contacto    ▼</a>
                         <ul>
-                            <li><a href="index.html">Correo Electronico</a></li>
+                            <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=b00ks.fanss@gmail.com&su=Duda%20sobre%20Fangames" target="_blank" rel="noopener noreferrer">Correo Electronico</a></li>
                         </ul>
                     </li>
 
-                    <li><a href="index.html">Apóyanos</a>
+                    <li><a href="https://ko-fi.com/noirdante" target="_blank" rel="noopener noreferrer">Apóyanos</a>
                     </li>
                 </ul>
                 <!-- Barra de búsqueda -->
@@ -56,7 +57,7 @@
                 <h1 class="encabezado">IMPORTANTE!</h1>
                 <p class="texto">El parcheo de estos juegos se hizo de manera independiente, por lo que puede tener algún fallo, ante cualquier duda o recomendación los invitamos a enviarnos un correo. ^_^</p>
                 <p class="titulojuego">My Royal Guardian Español</p>
-                <div class="contenedor-boton"><button class="descarga"><a class="enlace" href="index.html">Descargar</a></button></div>
+                <div class="contenedor-boton"><button class="descarga"><a class="enlace btn-descarga-modal" data-juego="My Royal Guardian Español" href="https://drive.google.com/file/d/1xcF3WZ7JEMM8qCKBYq70KvySP21XJkp9/view?usp=sharing">Descargar</a></button></div>
                 <h1 class="encabezado">Información del Parche</h1>
                 <ul class="parche">
                     <li>Peso del juego: 63.8mb</li>
@@ -66,6 +67,26 @@
                 </ul>
             </section>
         </div>
+<div class="modal-descarga" id="modal-descarga" aria-hidden="true">
+    <div class="modal-caja">
+        <button class="modal-cerrar" id="modal-cerrar" aria-label="Cerrar">&times;</button>
+        <p class="modal-etiqueta">Proyecto comunitario gratuito</p>
+        <h2 class="modal-titulo" id="modal-juego-titulo">Descargar juego</h2>
+        <p class="modal-texto">
+            Este parche es totalmente gratuito y hecho con cariño para la comunidad. Si te gustaría apoyar el proyecto, puedes invitarme un cafecito en Ko-fi o continuar directo a tu descarga.
+        </p>
+
+        <div class="modal-acciones">
+            <a href="https://ko-fi.com/noirdante" target="_blank" rel="noopener noreferrer" class="btn-kofi">
+                Apoyar en Ko-fi
+            </a>
+            <a href="#" id="modal-link-descarga" target="_blank" rel="noopener noreferrer" class="btn-continuar">
+                Continuar descarga
+            </a>
+        </div>
+    </div>
+</div>
         <script src="script/buscador.js"></script>
+        <script src="script/donacion.js"></script>
     </body>
 </html>
